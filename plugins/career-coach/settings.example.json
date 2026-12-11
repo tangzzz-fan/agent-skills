@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(/HOME_DIR/.claude/skills/**)",
+      "Read(/HOME_DIR/.claude/**)",
+      "Read(WORKSPACE_PATH/**)",
+      "Write(WORKSPACE_PATH/.career-coach/**)",
+      "Write(WORKSPACE_PATH/.claude/**)",
+      "Bash(ls:WORKSPACE_PATH/**)",
+      "Bash(mkdir:WORKSPACE_PATH/**)",
+      "Bash(test:WORKSPACE_PATH/**)",
+      "Bash(cp:WORKSPACE_PATH/.career-coach/**)"
+    ]
+  }
+}

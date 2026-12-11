@@ -1,0 +1,97 @@
+# Agent Skills Collection (`tangzzz-fan/agent-skills`)
+
+> 实用型、证据驱动、多平台原生兼容的开源 Agent Skills 合集。
+> 原生适配 **WorkBuddy / Claude Code / Gemini CLI / Antigravity / Codex**。
+
+---
+
+## 技能目录（Skills Catalog）
+
+| Skill | 版本 | 一句话介绍 | 触发方式 | 详细文档 |
+|---|---|---|---|---|
+| **Career Coach（职业发展教练）** | `v2.0.1` | 证据驱动的优势挖掘 + 数据驱动的求职漏斗与资产沉淀闭环 | `/career-*` & 自然语言 | [README](plugins/career-coach/README.md) |
+
+> 更多围绕个人成长、决策复盘与深度工作的实用 Skill 持续更新中。
+
+---
+
+## 快速安装
+
+### 方式 1：腾讯云 WorkBuddy（推荐，图形界面直传 `.zip`）
+
+```bash
+./scripts/package.sh career-coach --skill-only
+```
+
+将生成的 `dist/<skill-name>-skill-v<version>.zip`（**切勿解压**）直接上传至 WorkBuddy →「技能」→「添加技能 / 上传技能包」即可。
+
+### 方式 2：多平台一键脚本安装
+
+```bash
+# 安装全部 Skill 到本机自动检测的客户端
+./scripts/install.sh
+
+# 按需安装单个 Skill 到指定平台
+./scripts/install.sh career-coach --claude
+./scripts/install.sh career-coach --gemini
+./scripts/install.sh career-coach --workbuddy
+./scripts/install.sh career-coach --antigravity
+./scripts/install.sh career-coach --codex
+```
+
+### 方式 3：Claude Code 插件 / Marketplace
+
+本仓库根目录包含 `.claude-plugin/marketplace.json`，每个 Skill 在 `plugins/<name>/` 下拥有独立的 `.claude-plugin/plugin.json`：
+
+```bash
+# 本地直接加载单个插件
+claude --plugin-dir ./plugins/career-coach
+```
+
+---
+
+## 仓库结构
+
+```text
+agent-skills/
+├── .claude-plugin/
+│   └── marketplace.json            # Claude Code Marketplace 索引
+├── docs/
+│   └── skill-spec.md               # WorkBuddy & 多平台适配与打包规范
+├── scripts/
+│   ├── lint-skill.py               # 发布前自动规范校验（元数据 + 自包含 + 跨平台卫生）
+│   ├── build-gemini-commands.py    # Claude commands/*.md → Gemini CLI .toml 编译器
+│   ├── package.sh                  # 一键校验并打包单个/全部 Skill（UTF-8 ZIP）
+│   ├── install.sh                  # 多平台选择安装脚本
+│   └── uninstall.sh                # 卸载脚本（不删除用户工作区数据）
+└── plugins/
+    └── career-coach/               # 独立自包含插件目录
+        ├── .claude-plugin/plugin.json
+        ├── skills/career-coach/    # WorkBuddy 直接打包这一层，100% 自包含
+        ├── commands/               # 可选：斜杠命令定义
+        └── README.md
+```
+
+---
+
+## 新增一个 Skill 的标准流程
+
+完整的 WorkBuddy 必填元数据、自包含红线与多平台写法见 [docs/skill-spec.md](docs/skill-spec.md)。
+
+1. 在 `plugins/<new-skill>/skills/<new-skill>/` 下创建 `SKILL.md`（按规范填好双语元数据与自然语言触发词）。
+2. 如需 CLI 斜杠命令，在 `plugins/<new-skill>/commands/` 下添加 `.md` 命令文件，并补充 `plugins/<new-skill>/.claude-plugin/plugin.json` 与根目录 `.claude-plugin/marketplace.json` 索引。
+3. 运行全仓校验与一键打包：
+   ```bash
+   python3 scripts/lint-skill.py --strict
+   ./scripts/package.sh <new-skill>
+   ```
+
+---
+
+## 关于开发者（`tangzzz-fan`）
+
+专注打造**可落地、可验证、可沉淀**的实用型 Agent Skills。相比一次性的 Prompt 问答，我更关注如何把真实高频场景（职业发展、决策复盘、个人工作流等）做成低摩擦、状态化、数据驱动的执行闭环。
+
+- **设计原则**：不做情绪哄人的一次性提示词，只做有结构、有状态、能把过程沉淀为长期资产的工作流型 Skill。
+- **工程坚持**：工作区隔离、不侵入用户原有文件、全局安装局部运行，原生兼容 WorkBuddy / Claude Code / Gemini CLI / Antigravity / Codex 等多平台生态。
+- **许可证**：MIT License

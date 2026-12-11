@@ -1,0 +1,13 @@
+{
+  "name": "career-coach",
+  "version": "2.0.1",
+  "description": "Evidence-based strengths discovery and data-driven job search coach. Uncover your unfair advantages, validate positioning through funnel metrics, and build reusable career assets.",
+  "license": "MIT",
+  "keywords": [
+    "career-coach",
+    "strengths-discovery",
+    "job-search",
+    "resume",
+    "interview"
+  ]
+}

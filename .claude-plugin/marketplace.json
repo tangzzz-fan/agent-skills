@@ -1,0 +1,27 @@
+{
+  "name": "tangzzz-fan-agent-skills",
+  "owner": {
+    "name": "tangzzz-fan",
+    "url": "https://github.com/tangzzz-fan"
+  },
+  "metadata": {
+    "description": "Practical, workflow-grade, evidence-driven Agent Skills for Claude Code, WorkBuddy, Gemini CLI, Antigravity, and Codex.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "career-coach",
+      "source": "./plugins/career-coach",
+      "description": "Evidence-based strengths discovery and data-driven job search coach. Uncover your unfair advantages, validate positioning through funnel metrics, and build reusable career assets.",
+      "version": "2.0.1",
+      "category": "productivity",
+      "keywords": [
+        "career-coach",
+        "strengths-discovery",
+        "job-search",
+        "resume",
+        "interview"
+      ]
+    }
+  ]
+}
