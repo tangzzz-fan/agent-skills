@@ -7,11 +7,12 @@
 
 ## 技能目录（Skills Catalog）
 
-### 职业发展系列（`plugins/career-coach`）
+### 职业发展与面试系列（`plugins/career-coach` / `plugins/interviewprepskill`）
 
 | Skill | 版本 | 一句话介绍 | 触发方式 | 详细文档 |
 |---|---|---|---|---|
 | **career-coach（职业发展教练）** | `v2.0.1` | 证据驱动的优势挖掘 + 数据驱动的求职漏斗与资产沉淀闭环 | `/career-*` & 自然语言 | [README](plugins/career-coach/README.md) |
+| **interviewprepskill（技术面试备战系统）** | `v1.1.0` | 7 专职角色协同的技术面试备战与落地性深度审计 + 零依赖技能矩阵引擎 | `/interviewprepskill` & 自然语言 | [README](plugins/interviewprepskill/README.md) |
 
 ### 知识库生长套件（`plugins/wiki-gardener`）
 

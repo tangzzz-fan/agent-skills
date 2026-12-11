@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "created_at": "YYYY-MM-DD",
+    "last_updated": "YYYY-MM-DD",
+    "version": 1,
+    "target_roles": [],
+    "preferred_language": "",
+    "years_of_experience": 0
+  },
+  "resume_first_impression": {
+    "immediate_impression": "",
+    "standout_line": "",
+    "unclear_points": []
+  },
+  "matrix": [],
+  "behavioral_stories": [],
+  "interview_history": [],
+  "adaptive_state": {
+    "current_priority_topics": [],
+    "maintenance_mode_topics": [],
+    "avoidance_risk_topics": []
+  }
+}

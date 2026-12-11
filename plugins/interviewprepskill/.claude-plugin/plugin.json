@@ -1,0 +1,13 @@
+{
+  "name": "interviewprepskill",
+  "version": "1.1.0",
+  "description": "Adaptive multi-role technical interview preparation system with implementation-depth auditing, false-confidence detection, and a zero-dependency deterministic skill-matrix engine.",
+  "license": "MIT",
+  "keywords": [
+    "interview-prep",
+    "mock-interview",
+    "technical-interview",
+    "gap-analysis",
+    "skill-matrix"
+  ]
+}

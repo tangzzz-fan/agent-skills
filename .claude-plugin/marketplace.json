@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Practical, workflow-grade, evidence-driven Agent Skills for Claude Code, WorkBuddy, Gemini CLI, Antigravity, and Codex.",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "plugins": [
     {
@@ -14,13 +14,27 @@
       "source": "./plugins/career-coach",
       "description": "Evidence-based strengths discovery and data-driven job search coach. Uncover your unfair advantages, validate positioning through funnel metrics, and build reusable career assets.",
       "version": "2.0.1",
-      "category": "productivity",
+      "category": "career",
       "keywords": [
         "career-coach",
         "strengths-discovery",
         "job-search",
         "resume",
         "interview"
+      ]
+    },
+    {
+      "name": "interviewprepskill",
+      "source": "./plugins/interviewprepskill",
+      "description": "Adaptive multi-role technical interview preparation system with implementation-depth auditing, false-confidence detection, and a zero-dependency deterministic skill-matrix engine.",
+      "version": "1.1.0",
+      "category": "career",
+      "keywords": [
+        "interview-prep",
+        "mock-interview",
+        "technical-interview",
+        "gap-analysis",
+        "skill-matrix"
       ]
     },
     {
