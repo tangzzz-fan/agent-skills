@@ -4,7 +4,7 @@ version: "1.0.1"
 author: "tangzzz-fan"
 display_name: "知识库测验复习"
 display_name_en: "Knowledge Quiz"
-description: "Interactive one-question-at-a-time quiz and spaced-review coach grounded in your local Markdown knowledge vault. Tracks mastery states deterministically in 00_系统/学习记录/ with source-note traceability."
+description: "Interactive one-question-at-a-time quiz and spaced-review coach grounded in your local Markdown knowledge vault (00_系统/学习记录/). 当用户说「考我」「知识测验」「理解检查」「错题复习」时触发。"
 description_zh: "基于用户个人知识库进行逐题学习测验与间隔复习的技能。从已入库笔记中抽题检查真实理解，逐题给出可追溯解析，并将掌握状态与错题确定性沉淀到 00_系统/学习记录/。当用户说「用已入库知识考我」「知识测验」「理解检查」「错题复习」时触发。"
 description_en: "Model-invoked quiz and spaced-repetition companion grounded in your Markdown knowledge vault. Quizzes one question at a time, grades understanding with wikilinked source citations, and persists mastery states deterministically to 00_系统/学习记录/ using Python 3 stdlib."
 license: MIT

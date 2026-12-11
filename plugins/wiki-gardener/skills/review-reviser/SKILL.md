@@ -4,7 +4,7 @@ version: "1.0.1"
 author: "tangzzz-fan"
 display_name: "审查修订助手"
 display_name_en: "Review Reviser"
-description: "Applies approved findings from a domain-expert review report line-by-line to a draft in 10_inbox/ and outputs a traceable finding ledger. Trigger only when explicitly asked to revise a draft according to a review report or apply findings."
+description: "Applies approved findings from a domain-expert review report line-by-line to a draft in 10_inbox/ and outputs a traceable finding ledger. 仅当用户明确要求「按审查报告修订」「逐条应用」「修订草稿」时触发。"
 description_zh: "按 domain-expert 的 review-mode JSON 或人话审查报告逐条修订草稿，并输出可追溯的 finding 处理账本。仅当用户明确要求「按审查报告修订」「逐条应用 findings」「按审稿意见改稿」时触发；普通润色、审查或知识库整理不触发。"
 description_en: "Deterministic draft reviser that applies approved findings from a domain-expert review report to a draft in 10_inbox/ while maintaining a finding-by-finding disposition ledger. Never modifies 20_领域/ or invents new review verdicts."
 license: MIT
