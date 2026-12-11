@@ -7,9 +7,22 @@
 
 ## 技能目录（Skills Catalog）
 
+### 职业发展系列（`plugins/career-coach`）
+
 | Skill | 版本 | 一句话介绍 | 触发方式 | 详细文档 |
 |---|---|---|---|---|
-| **Career Coach（职业发展教练）** | `v2.0.1` | 证据驱动的优势挖掘 + 数据驱动的求职漏斗与资产沉淀闭环 | `/career-*` & 自然语言 | [README](plugins/career-coach/README.md) |
+| **career-coach（职业发展教练）** | `v2.0.1` | 证据驱动的优势挖掘 + 数据驱动的求职漏斗与资产沉淀闭环 | `/career-*` & 自然语言 | [README](plugins/career-coach/README.md) |
+
+### 知识库生长套件（`plugins/wiki-gardener`）
+
+| Skill | 版本 | 一句话介绍 | 触发方式 | 详细文档 |
+|---|---|---|---|---|
+| **wiki-gardener（知识库园丁）** | `v1.3.0` | 自生长 Markdown 知识库建库、吸附挂载、零依赖去重与健康体检 | 自然语言 | [README](plugins/wiki-gardener/README.md) |
+| **domain-expert（领域专家）** | `v1.2.1` | 领域无关的专家执笔成文与结构化事实审稿 | 自然语言 | [README](plugins/wiki-gardener/README.md) |
+| **setup-knowledge-skills（知识库技能包引导）** | `v1.4.0` | 多平台技能探测、vault 选定与安装后一次性引导 | 自然语言 | [README](plugins/wiki-gardener/README.md) |
+| **review-reviser（审查修订助手）** | `v1.0.1` | 按领域专家审查报告逐条修订草稿并输出 finding 账本 | 自然语言 | [README](plugins/wiki-gardener/README.md) |
+| **knowledge-quiz（知识库测验复习）** | `v1.0.1` | 基于已入库笔记逐题测验与确定性间隔复习追踪 | 自然语言 | [README](plugins/wiki-gardener/README.md) |
+| **knowledge-map（知识结构与掌握地图）** | `v1.0.1` | 只读生成可追溯 Mermaid 知识结构图与个人掌握图 | 自然语言 | [README](plugins/wiki-gardener/README.md) |
 
 > 更多围绕个人成长、决策复盘与深度工作的实用 Skill 持续更新中。
 

@@ -109,8 +109,13 @@ def discover_skill_dirs(repo_root: Path, targets: List[str]) -> List[Path]:
                 for skill_md in sorted((repo_root / "plugins" / raw / "skills").glob("*/SKILL.md")):
                     found.append(skill_md.parent.resolve())
             else:
-                # Keep unresolved path so linter reports a clear missing error
-                found.append(candidate.resolve())
+                nested = sorted(repo_root.glob(f"plugins/*/skills/{raw}/SKILL.md"))
+                if nested:
+                    for skill_md in nested:
+                        found.append(skill_md.parent.resolve())
+                else:
+                    # Keep unresolved path so linter reports a clear missing error
+                    found.append(candidate.resolve())
         return found
 
     for pattern in ("skills/*/SKILL.md", "plugins/*/skills/*/SKILL.md"):
@@ -177,15 +182,16 @@ def lint_skill(skill_dir: Path, repo_root: Path) -> Tuple[List[str], List[str], 
     if not body.strip():
         errors.append("SKILL.md 正文为空")
 
-    # 2. Version consistency with .claude-plugin/plugin.json (if present)
+    # 2. Version consistency with .claude-plugin/plugin.json (only for single-skill plugins)
     pkg_root = find_package_root(skill_dir)
     plugin_json = pkg_root / ".claude-plugin" / "plugin.json"
+    sibling_skills = list((pkg_root / "skills").glob("*/SKILL.md")) if (pkg_root / "skills").is_dir() else []
     if plugin_json.is_file():
         try:
             pdata = json.loads(plugin_json.read_text(encoding="utf-8"))
             pver = str(pdata.get("version", "")).strip()
             sver = meta.get("version", "").strip()
-            if sver and pver and pver != sver:
+            if len(sibling_skills) <= 1 and sver and pver and pver != sver:
                 errors.append(
                     f"版本号不一致: SKILL.md 为 '{sver}'，但 {plugin_json.relative_to(repo_root)} 为 '{pver}'"
                 )

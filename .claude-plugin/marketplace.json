@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Practical, workflow-grade, evidence-driven Agent Skills for Claude Code, WorkBuddy, Gemini CLI, Antigravity, and Codex.",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
@@ -21,6 +21,22 @@
         "job-search",
         "resume",
         "interview"
+      ]
+    },
+    {
+      "name": "wiki-gardener",
+      "source": "./plugins/wiki-gardener",
+      "description": "Self-growing local Markdown knowledge vault suite (6 original skills): Wiki Gardener, Domain Expert, Setup Wizard, Review Reviser, Knowledge Quiz, and Knowledge Map.",
+      "version": "1.3.0",
+      "category": "knowledge-management",
+      "keywords": [
+        "wiki-gardener",
+        "knowledge-base",
+        "obsidian",
+        "markdown-vault",
+        "domain-expert",
+        "spaced-repetition",
+        "knowledge-map"
       ]
     }
   ]
