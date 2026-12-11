@@ -9,8 +9,8 @@
 
 | Skill | 版本 | 角色定位 | 典型触发语 |
 |---|---|---|---|
-| **wiki-gardener**（知识库园丁） | `v1.3.0` | 建库、收纳吸附、零依赖去重扫描、健康体检 | 「帮我初始化一个知识库」「整理一下 inbox」「给知识库做个体检」 |
-| **domain-expert**（领域专家） | `v1.2.1` | 按任意自定义领域执笔成文或做事实性审稿 | 「以 XX 专家身份写一篇笔记」「帮我审查这篇草稿」 |
+| **wiki-gardener**（知识库园丁） | `v1.3.1` | 建库、收纳吸附、零依赖去重扫描、健康体检 | 「帮我初始化一个知识库」「整理一下 inbox」「给知识库做个体检」 |
+| **domain-expert**（领域专家） | `v1.2.2` | 按任意自定义领域执笔成文或做事实性审稿 | 「以 XX 专家身份写一篇笔记」「帮我审查这篇草稿」 |
 | **setup-knowledge-skills**（安装后引导） | `v1.4.0` | 探测已装技能、确认 vault 路径、指路交接 | 「运行 setup-knowledge-skills」「刚装完知识库技能，带我开始」 |
 | **review-reviser**（审查修订助手） | `v1.0.1` | 按领域专家审查报告逐条修订草稿并产出账本 | 「按审查报告修订」「逐条应用 findings」 |
 | **knowledge-quiz**（知识库测验复习） | `v1.0.1` | 基于已入库知识逐题测验与间隔复习 | 「用已入库知识考我」「错题复习」 |
@@ -39,8 +39,8 @@
 
 会在 `dist/` 为本套件中的 6 个 Skill 分别生成独立 `.zip` 包（已通过 WorkBuddy 元数据与自包含校验，并启用 UTF-8 标志位防止 Windows 中文文件名乱码）：
 
-- `dist/wiki-gardener-skill-v1.3.0.zip`
-- `dist/domain-expert-skill-v1.2.1.zip`
+- `dist/wiki-gardener-skill-v1.3.1.zip`
+- `dist/domain-expert-skill-v1.2.2.zip`
 - `dist/setup-knowledge-skills-skill-v1.4.0.zip`
 - `dist/review-reviser-skill-v1.0.1.zip`
 - `dist/knowledge-quiz-skill-v1.0.1.zip`

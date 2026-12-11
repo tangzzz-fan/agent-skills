@@ -1,6 +1,6 @@
 {
   "name": "wiki-gardener",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Self-growing local Markdown knowledge vault suite: Wiki Gardener, Domain Expert, Setup Wizard, Review Reviser, Knowledge Quiz, and Knowledge Map.",
   "license": "MIT",
   "keywords": [

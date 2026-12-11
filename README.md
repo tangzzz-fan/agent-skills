@@ -25,8 +25,8 @@
 | Skill | 版本 | 一句话介绍 | 触发方式 | 详细文档 |
 |---|---|---|---|---|
 | **rapid-domain-mastery（快速领域精通）** | `v1.1.0` | MIT 四阶段生成式学习冲刺教练，内置零依赖状态机强制「先学生、后教练」隔断，支持概念与编程双模式 | 自然语言 | [README](plugins/rapid-domain-mastery/README.md) |
-| **wiki-gardener（知识库园丁）** | `v1.3.0` | 自生长 Markdown 知识库建库、吸附挂载、零依赖去重与健康体检 | 自然语言 | [README](plugins/wiki-gardener/README.md) |
-| **domain-expert（领域专家）** | `v1.2.1` | 领域无关的专家执笔成文与结构化事实审稿 | 自然语言 | [README](plugins/wiki-gardener/README.md) |
+| **wiki-gardener（知识库园丁）** | `v1.3.1` | 自生长 Markdown 知识库建库、吸附挂载、零依赖去重与健康体检 | 自然语言 | [README](plugins/wiki-gardener/README.md) |
+| **domain-expert（领域专家）** | `v1.2.2` | 领域无关的专家执笔成文与结构化事实审稿 | 自然语言 | [README](plugins/wiki-gardener/README.md) |
 | **setup-knowledge-skills（知识库技能包引导）** | `v1.4.0` | 多平台技能探测、vault 选定与安装后一次性引导 | 自然语言 | [README](plugins/wiki-gardener/README.md) |
 | **review-reviser（审查修订助手）** | `v1.0.1` | 按领域专家审查报告逐条修订草稿并输出 finding 账本 | 自然语言 | [README](plugins/wiki-gardener/README.md) |
 | **knowledge-quiz（知识库测验复习）** | `v1.0.1` | 基于已入库笔记逐题测验与确定性间隔复习追踪 | 自然语言 | [README](plugins/wiki-gardener/README.md) |

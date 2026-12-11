@@ -104,6 +104,7 @@ description_en: "Detailed English capability summary and trigger scenarios."
 - [ ] **禁止硬编码本机路径**：不得出现 `/Users/<yourname>/`、`C:\Users\<yourname>\` 等个人绝对路径；使用 `$HOME`、`<WORKSPACE_ROOT>` 等占位符。
 - [ ] **平台专属步骤必须显式隔离**：例如写入 `.claude/settings.json` 时，必须注明“仅在 Claude Code 环境中执行；WorkBuddy / Gemini CLI / Antigravity / Codex 直接跳过”。
 - [ ] **自然语言触发全覆盖**：在 `SKILL.md` 开头提供「模式 ↔ 斜杠命令 ↔ 自然语言触发示例」对照表，确保不输入斜杠命令也能进入每一个子流程。
+- [ ] **目录层级上限（WorkBuddy 硬限制）**：`skills/<name>/` 内**最多只允许一层子目录**（打包后结构为 `<name>/<二级目录>/<文件>`，例如 `templates/note.md`、`references/guide.md`、`scripts/tool.py`）。**严禁**出现 `assets/templates/note.md` 这类三级嵌套目录，否则 WorkBuddy 上传会直接报“目录层级超限”。
 - [ ] **跨平台安全文件名**：模板或参考文件名不得包含 Windows 非法字符（`< > : " | ? *`），不得以空格或 `.` 结尾；中文文件名在打包时必须启用 UTF-8 标志位。
 - [ ] **无隐藏垃圾文件**：Skill 目录内不包含 `.DS_Store`、`Thumbs.db`、`__pycache__`。
 

@@ -215,6 +215,13 @@ def lint_skill(skill_dir: Path, repo_root: Path) -> Tuple[List[str], List[str], 
             if any(ch in WIN_ILLEGAL_CHARS for ch in fname) or fname.endswith((" ", ".")):
                 errors.append(f"文件名包含 Windows 非法字符或尾随空格/点号: {fpath}")
 
+            rel_parts = fpath.relative_to(skill_root_resolved).parts
+            if len(rel_parts) > 2:
+                errors.append(
+                    f"WorkBuddy 目录层级超限 ({'/'.join(rel_parts)}): Skill 包仅支持两级目录结构"
+                    "（<skill-name>/<二级目录>/<文件>），请扁平化移除嵌套子目录"
+                )
+
             if fpath.suffix.lower() != ".md":
                 continue
 
