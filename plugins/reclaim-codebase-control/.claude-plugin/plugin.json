@@ -1,0 +1,13 @@
+{
+  "name": "reclaim-codebase-control",
+  "version": "0.4.1",
+  "description": "Verifiable, read-only codebase control and recovery framework for AI-assisted repositories: Task Debrief, Quick Audit, and 6-Stage Full Mastery Audit with evidence-chain linter.",
+  "license": "MIT",
+  "keywords": [
+    "codebase-audit",
+    "vibe-coding",
+    "architecture",
+    "git-archaeology",
+    "adversarial-verification"
+  ]
+}

@@ -7,17 +7,24 @@
 
 ## 技能目录（Skills Catalog）
 
-### 职业发展与面试系列（`plugins/career-coach` / `plugins/interviewprepskill`）
+### 职业发展与技术面试（`plugins/career-coach` / `plugins/interviewprepskill`）
 
 | Skill | 版本 | 一句话介绍 | 触发方式 | 详细文档 |
 |---|---|---|---|---|
 | **career-coach（职业发展教练）** | `v2.0.1` | 证据驱动的优势挖掘 + 数据驱动的求职漏斗与资产沉淀闭环 | `/career-*` & 自然语言 | [README](plugins/career-coach/README.md) |
 | **interviewprepskill（技术面试备战系统）** | `v1.1.0` | 7 专职角色协同的技术面试备战与落地性深度审计 + 零依赖技能矩阵引擎 | `/interviewprepskill` & 自然语言 | [README](plugins/interviewprepskill/README.md) |
 
-### 知识库生长套件（`plugins/wiki-gardener`）
+### 工程研发与代码库掌控（`plugins/reclaim-codebase-control`）
 
 | Skill | 版本 | 一句话介绍 | 触发方式 | 详细文档 |
 |---|---|---|---|---|
+| **reclaim-codebase-control（代码库掌控恢复）** | `v0.4.1` | 面向 AI / vibe coding 项目的只读掌控审计框架（先考后讲复盘、证据链、坑与绕行台账、反证门禁与零依赖 linter） | 自然语言 | [README](plugins/reclaim-codebase-control/README.md) |
+
+### 深度学习与知识库生长（`plugins/rapid-domain-mastery` / `plugins/wiki-gardener`）
+
+| Skill | 版本 | 一句话介绍 | 触发方式 | 详细文档 |
+|---|---|---|---|---|
+| **rapid-domain-mastery（快速领域精通）** | `v1.1.0` | MIT 四阶段生成式学习冲刺教练，内置零依赖状态机强制「先学生、后教练」隔断，支持概念与编程双模式 | 自然语言 | [README](plugins/rapid-domain-mastery/README.md) |
 | **wiki-gardener（知识库园丁）** | `v1.3.0` | 自生长 Markdown 知识库建库、吸附挂载、零依赖去重与健康体检 | 自然语言 | [README](plugins/wiki-gardener/README.md) |
 | **domain-expert（领域专家）** | `v1.2.1` | 领域无关的专家执笔成文与结构化事实审稿 | 自然语言 | [README](plugins/wiki-gardener/README.md) |
 | **setup-knowledge-skills（知识库技能包引导）** | `v1.4.0` | 多平台技能探测、vault 选定与安装后一次性引导 | 自然语言 | [README](plugins/wiki-gardener/README.md) |
