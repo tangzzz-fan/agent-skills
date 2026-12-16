@@ -1,0 +1,46 @@
+# Domain Docs
+
+How the engineering skills should consume this repo's domain documentation when exploring the codebase.
+
+## Before exploring, read these
+
+- **`docs/`** —— 协议 / 架构 / 集成资料。涉及核心链路时先读对应文档。
+- **`docs/devnotes/`** —— **决策与过程记录的唯一位置**（⚠️ **按需写**：只在用户要求时产出）。动手前若有 `README.md`，读它的「症状反查表」与「规则表」。
+- **`.workbuddy/memory/`** —— 项目长期约束、构建 / 测试 / 调试陷阱。构建、跑测试、装目标环境前必读。
+- **工程配置真值源**（如 `project.yml` / `Package.swift` / 构建配置）—— 依赖 / 标识符 / scheme 的唯一事实来源，生成物永不手改。
+
+若以上不存在，**静静继续**，不要报缺失、也不要主动建议创建：`/domain-modeling` 在术语与决策真正被解决时才按需创建。
+
+## ⚠️ 本仓库的硬约束：**不写 ADR**
+
+上游模板假设决策落在 `docs/adr/`。**本仓库明确否决 ADR** —— 决策与推理路径一律写进 `docs/devnotes/`（开发手记）。
+
+| 上游假设 | 本仓库 |
+|---|---|
+| `docs/adr/0001-*.md` 记录决策 | **`docs/devnotes/YYYY-MM-DD-<slug>.md`**，写法是「先写当时怎么想，再给结论」的叙述体 |
+| ADR 一票否决式清单 | `docs/devnotes/README.md` 四张表：时间倒序 / 症状反查 / 未解决 / 规则表 |
+| 「与既有 ADR 冲突就标出来」 | 与既有手记结论冲突时：不删原文，在该篇 `## 修订记录` 追加新证据，并说清**推翻的是结论还是证据** |
+
+## File structure
+
+Single-context repo：
+
+```
+/
+├── AGENTS.md               ← 本配置的入口
+├── docs/
+│   ├── agents/             ← 流程配置（本目录）
+│   ├── devnotes/           ← 开发手记（替代 ADR，按需）
+│   └── *.md                ← 协议 / 架构 / 方案资料
+├── .scratch/               ← 在飞的 feature：spec + issues（本地 issue）+ tools
+├── .workbuddy/memory/      ← 日志 / 长期记忆 / BUILD-DEVICE
+└── <源码与测试目录>
+```
+
+## Use the glossary's vocabulary
+
+输出涉及领域概念时，用仓库既有定义，不漂移成同义词。若需要的概念没有定义，是信号：要么你在发明项目不用的语言（重新考虑），要么是真缺口（记给 `/domain-modeling`）。
+
+## Flag conflicts with recorded decisions
+
+输出与既有决策冲突时，显式指出而非静默覆盖，并在落地后往那篇文档 `## 修订记录` 追加一条 —— 不删原文。

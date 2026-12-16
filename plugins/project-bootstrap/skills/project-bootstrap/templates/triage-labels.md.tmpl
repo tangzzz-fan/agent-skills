@@ -1,0 +1,21 @@
+# Triage Labels
+
+The skills speak in terms of five canonical triage roles. This file maps those roles to the actual label strings used in this repo's issue tracker.
+
+本仓库是**本地 markdown tracker**（`.scratch/`），没有真正的标签系统 —— 「标签」落实到每张票顶部的 `**Status:**` 行，取值就是下表的字符串。
+
+| Label in mattpocock/skills | Label in our tracker | Meaning                                  |
+| -------------------------- | -------------------- | ---------------------------------------- |
+| `needs-triage`             | `needs-triage`       | Maintainer needs to evaluate this issue  |
+| `needs-info`               | `needs-info`         | Waiting on reporter for more information |
+| `ready-for-agent`          | `ready-for-agent`    | Fully specified, ready for an AFK agent  |
+| `ready-for-human`          | `ready-for-human`    | Requires human implementation            |
+| `wontfix`                  | `wontfix`            | Will not be actioned                     |
+
+When a skill mentions a role (e.g. "apply the AFK-ready triage label"), use the corresponding label string from this table.
+
+## 本仓库的用法约定
+
+1. **`/to-tickets` 产出的票默认 `ready-for-agent`**（tracer-bullet 切片按构造即可被 agent 拿走）。
+2. **`ready-for-human` 的含义偏具体**：凡需要真机 / 需要人眼看画面或听声音的验收，都是人做 —— 这是本环境唯一真正做不了的一类验证。票本身 agent 能做但验收要人时，票仍是 `ready-for-agent`，在验收条目写清「由人执行」。
+3. `resolved` 不是这五个之一 —— 它是 `Status:` 行的**终态**，由 wayfinder 与收工时写入。

@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""沿一行/一列读像素，把颜色相近的连续像素归并成段 —— 核边界落在第几行/列。
+
+用法：
+    probe.py <png> row    <y> [x0] [x1]
+    probe.py <png> column <x> [y0] [y1]
+    probe.py <png> px     <x> <y>
+
+环境变量 PROBE_TOL 控制归并阈值（默认 6）。
+核「半透面 vs 纯黑底」的边界必须 PROBE_TOL=1 —— 默认 6 会把两者并成一段。
+"""
+import os
+import sys
+
+from PIL import Image
+
+
+def tolerance():
+    try:
+        return int(os.environ.get("PROBE_TOL", "6"))
+    except ValueError:
+        return 6
+
+
+def close(a, b, tol):
+    return max(abs(a[i] - b[i]) for i in range(3)) <= tol
+
+
+def merge(pixels, positions, tol):
+    segments = []
+    for pixel, position in zip(pixels, positions):
+        if segments and close(segments[-1][2], pixel, tol):
+            segments[-1][1] = position
+        else:
+            segments.append([position, position, pixel])
+    return segments
+
+
+def describe(axis, segments):
+    for start, end, pixel in segments:
+        count = end - start + 1
+        print(f"{axis} {start}...{end}  ({count} px)  {pixel[0]},{pixel[1]},{pixel[2]}  "
+              f"#{pixel[0]:02X}{pixel[1]:02X}{pixel[2]:02X}")
+
+
+def main():
+    if len(sys.argv) < 4:
+        print(__doc__)
+        return 1
+    path, mode = sys.argv[1], sys.argv[2]
+    image = Image.open(path).convert("RGB")
+    tol = tolerance()
+    if mode == "px":
+        x, y = int(sys.argv[3]), int(sys.argv[4])
+        print(f"px ({x}, {y})  {image.getpixel((x, y))}")
+        return 0
+    if mode == "row":
+        y = int(sys.argv[3])
+        x0 = int(sys.argv[4]) if len(sys.argv) > 4 else 0
+        x1 = int(sys.argv[5]) if len(sys.argv) > 5 else image.size[0]
+        positions = list(range(x0, x1))
+        describe("x", merge([image.getpixel((x, y)) for x in positions], positions, tol))
+        return 0
+    if mode == "column":
+        x = int(sys.argv[3])
+        y0 = int(sys.argv[4]) if len(sys.argv) > 4 else 0
+        y1 = int(sys.argv[5]) if len(sys.argv) > 5 else image.size[1]
+        positions = list(range(y0, y1))
+        describe("y", merge([image.getpixel((x, y)) for y in positions], positions, tol))
+        return 0
+    print(__doc__)
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

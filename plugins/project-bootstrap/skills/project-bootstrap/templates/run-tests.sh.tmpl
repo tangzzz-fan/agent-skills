@@ -1,0 +1,64 @@
+#!/bin/bash
+#
+# xcodebuild test 标准入口：日志落盘 + simctl 看门狗 + 结论先取 + 最长 180s 硬上限。
+#
+# 背景：测试有失败时 xcodebuild 会自己拉起 simctl diagnose --timeout=600 做诊断
+# 收集并挂住，而结论行早已写进日志（症状就是「测试卡死」）。本脚本把验证过的写法封死：
+#   1. 看门狗与 xcodebuild 并行，随杀随起 pkill simctl diagnose（默认信号，禁 -9）
+#   2. 日志出现结论行或到硬上限 ⇒ kill -9 收尾（xcodebuild 不吃 SIGTERM）
+#   3. grep 结论必须放在 kill 之前（exit 会立刻结束脚本）
+#
+# ⚠️ 不要加 OTHER_SWIFT_FLAGS="-disable-sandbox"：若项目依赖 swift-nio →
+# swift-collections 1.7.x，该 flag 会让 `#if compiler(>=6.3) import Builtin`
+# 报 no such module 'Builtin'。Xcode IDE 不加该 flag 所以能编译。
+#
+# 用法：
+#   Scripts/run-tests.sh                                  # 全量
+#   Scripts/run-tests.sh -only-testing:{{TEST_TARGET}}/SomeTests
+#   TEST_TIMEOUT=300 Scripts/run-tests.sh               # 上限，默认 180s
+#   TEST_LOG=/tmp/x.log Scripts/run-tests.sh             # 日志路径
+#   TEST_SIM=<UDID> Scripts/run-tests.sh                 # 模拟器
+#
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+LOG="${TEST_LOG:-/tmp/{{PROJECT_SLUG}}_test.log}"
+LIMIT="${TEST_TIMEOUT:-180}"
+TEST_SIM="${TEST_SIM:-{{SIM_UDID}}}"
+PROJECT="{{PROJECT_NAME}}"
+SCHEME="{{SCHEME}}"
+
+set -- -project "$PROJECT.xcodeproj" -scheme "$SCHEME" \
+       -destination "id=$TEST_SIM" \
+       -derivedDataPath ./build \
+       -clonedSourcePackagesDirPath ./build/SourcePackages \
+       CODE_SIGNING_ALLOWED=NO \
+       "$@"
+
+rm -f "$LOG"
+
+( while true; do pkill -f "simctl diagnose" 2>/dev/null; sleep 1; done ) &
+WATCH=$!
+
+xcodebuild test "$@" > "$LOG" 2>&1 &
+PID=$!
+
+ELAPSED=0
+while kill -0 "$PID" 2>/dev/null; do
+  if grep -qE "Test run with|Test Suite 'All tests' (passed|failed)|\*\* TEST (SUCCEEDED|FAILED) \*\*" "$LOG" 2>/dev/null; then
+    break
+  fi
+  if [ "$ELAPSED" -ge "$LIMIT" ]; then
+    echo "⏱ 已到 ${LIMIT}s 上限，kill -9 收尾（结论以日志为准）" >&2
+    break
+  fi
+  sleep 1
+  ELAPSED=$((ELAPSED + 1))
+done
+
+grep -E "Test run with|Test Suite 'All tests'|\*\* TEST (SUCCEEDED|FAILED) \*\*|error:" "$LOG" | tail -5 || true
+pkill -f "simctl diagnose" 2>/dev/null || true
+kill -9 "$PID" 2>/dev/null || true
+kill "$WATCH" 2>/dev/null || true
+exit 0

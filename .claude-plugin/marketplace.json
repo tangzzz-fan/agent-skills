@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Practical, workflow-grade, evidence-driven Agent Skills for Claude Code, WorkBuddy, Gemini CLI, Antigravity, and Codex.",
-    "version": "1.3.0"
+    "version": "1.4.0"
   },
   "plugins": [
     {
@@ -27,7 +27,7 @@
       "name": "interviewprepskill",
       "source": "./plugins/interviewprepskill",
       "description": "Adaptive multi-role technical interview preparation system with implementation-depth auditing, false-confidence detection, and a zero-dependency deterministic skill-matrix engine.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "category": "career",
       "keywords": [
         "interview-prep",
@@ -55,7 +55,7 @@
       "name": "wiki-gardener",
       "source": "./plugins/wiki-gardener",
       "description": "Self-growing local Markdown knowledge vault suite (6 original skills): Wiki Gardener, Domain Expert, Setup Wizard, Review Reviser, Knowledge Quiz, and Knowledge Map.",
-      "version": "1.3.1",
+      "version": "1.3.2",
       "category": "knowledge-management",
       "keywords": [
         "wiki-gardener",
@@ -71,7 +71,7 @@
       "name": "reclaim-codebase-control",
       "source": "./plugins/reclaim-codebase-control",
       "description": "Verifiable, read-only codebase control and recovery framework for AI-assisted repositories: Task Debrief, Quick Audit, and 6-Stage Full Mastery Audit with evidence-chain linter.",
-      "version": "0.4.1",
+      "version": "0.4.2",
       "category": "engineering",
       "keywords": [
         "codebase-audit",
@@ -79,6 +79,23 @@
         "architecture",
         "git-archaeology",
         "adversarial-verification"
+      ]
+    },
+    {
+      "name": "project-bootstrap",
+      "source": "./plugins/project-bootstrap",
+      "description": "Bootstrap any repository with a versioned, reusable engineering config: AGENTS.md + docs/agents suite, local issue tracker, test/device scripts, build-debug playbook. Prompt-driven, idempotent, stack-aware.",
+      "version": "1.0.0",
+      "category": "engineering",
+      "keywords": [
+        "project-bootstrap",
+        "agents-md",
+        "engineering-config",
+        "scaffolding",
+        "matt-pocock",
+        "ponytail",
+        "tdd",
+        "idempotent"
       ]
     }
   ]

@@ -1,0 +1,62 @@
+# BUILD-DEVICE — 构建 / 测试 / 真机（精简模板）
+
+> 动手构建、跑测试、装真机、抓日志时读这一份。常驻的只有「命令 + 判据」。
+> 项目特定值（bundle id / team / UDID / 端口 / 启动参数名）以实际 `project.yml` 与启动参数代码为准，本文用占位说明。
+
+## 工程文件的真值关系
+
+**工程配置唯一事实源（如 `project.yml`）。`.xcodeproj` / `.pbxproj` / `.xcscheme` 都是生成物，永不手改。**
+
+加/删源文件**必须重跑生成器**，否则新文件不进 target、旧文件留幽灵引用，**且不报错**。
+
+提交工程文件前的漂移自检（应无输出）：
+
+```sh
+xcodegen generate && git diff --exit-code -- {{PROJECT_NAME}}.xcodeproj
+```
+
+⚠️ `xcscheme` 有两个写者（生成器 + IDE），`git diff` 会误报启动参数勾选漂移；提交前 `git status` 里看见 scheme 就问「这是本轮改的吗」。
+
+## 跑测试
+
+✅ **标准入口 = `Scripts/run-tests.sh`**：simctl 看门狗 + 结论先取（日志出现结论就收）+ 180s 硬上限（到点 `kill -9`）。冷构建超时就 `TEST_TIMEOUT=300` 放行。
+
+**判据**：日志里 `Test Suite 'All tests' passed` / `** TEST SUCCEEDED **` / `Test run with N tests passed`。**结论看日志，不等进程退出。**
+
+陷阱：
+
+- **必须落日志文件**，别用 `| tail`（攒住输出直到进程结束，看起来像永远在等）。
+- 失败时 xcodebuild 自己跑 `simctl diagnose --timeout=600` 挂死 ⇒ 🚫 **禁止主动调用**；收尾用默认信号 `pkill -f "simctl diagnose"`（**禁 -9**，打坏 CoreSimulator）。
+- 收尾只能 `kill -9` + `exit`，不能 `kill` + `wait`（xcodebuild 不吃 SIGTERM，wait 永挂）。`grep` 结论在 `kill` 之前。
+- 别拿 `simctl terminate` 当清场第一步（stopped 宿主永不返回）。用 `pgrep -f {{PROJECT_NAME}}.app | while read p; do kill -9 $p; done`。
+- `-only-testing:<类型名>` 写错 = 静默跑空假绿：筛完核对日志 `N tests in M suites` 的 N。
+- 🚫 **不要加 `OTHER_SWIFT_FLAGS="-disable-sandbox"`**：若依赖 swift-nio → swift-collections 1.7.x，该 flag 让 `import Builtin` 报 `no such module 'Builtin'`（IDE 不加该 flag 所以能编译）。加它 `BUILD_EXIT=65`，去掉 `=0`。
+
+## 目的地
+
+- 模拟器 UDID 固定（按机型名筛不可靠）。
+- 真机 = 指定验收设备，唯一入口 `Scripts/install-device.sh`（UDID 写死，别机拒绝）。
+  ⚠️ 名字相近的多台设备易混，动手前逐字核对 UDID。
+
+## 真机调试：传参 / 取日志 / 截图
+
+- **`--` 必须放在 bundle id 之前**：`devicectl device process launch --device <udid> --terminate-existing <BUNDLE_ID> -- <参数>`。否则 `-j*/-e*/-u*` 被 devicectl 当自己的选项吞掉。
+- `launch` 不重启已在跑的 app（只带到前台）⇒ 读参数的开关必须先杀进程。`terminate` 只认 `--pid`，不认 bundle id。
+- **✅✅ 日志首选：App 内 POST 上行到 Mac**（走 Wi-Fi）
+  - Mac：`python3 Scripts/log-receiver.py --port {{LOG_PORT}} --out /tmp/{{PROJECT_SLUG}}-logs`
+  - 真机：`install-device.sh` 自动带 `{{LOG_FLAG}} http://<Mac-LAN-IP>:{{LOG_PORT}}`
+  - 判据：receiver 每批打印 `#<seq> +N行`、落盘 session 日志；手机与 Mac 同网段。
+  - 理由：日志若只走 os_log 无 print，`devicectl --console` 拿不到；无线 `devicectl copy` 会挂死 ⇒ 上行是无线调试唯一可靠取日志路。
+- **真机截图**：`xcrun devicectl device capture screenshot --device <udid> --destination x.png`。
+- **模拟器截图**：`xcrun simctl io <udid> screenshot /tmp/x.png`。⚠️ 先 terminate 再 launch，启动参数才生效。
+
+## 截图判读工具（`.scratch/tools/`）
+
+- `crop_mock.py`：按锚点色从整屏扣出窗口；`probe.py`：沿行/列读像素归并色段核边界（半透面 vs 纯黑底用 `PROBE_TOL=1`）。
+- 适用范围：仅在有「替身窗口 + 锚点边框」的预览场景可用；否则 crop 报「找不到锚点色边框」。
+
+## 三条硬约束
+
+1. 工程只认真值源，生成物不手改。
+2. 测试结论看日志，不等进程退出；`simctl diagnose` 禁主动调用；不加 `-disable-sandbox`。
+3. 真机只装指定验收设备，启动必带日志上行参数。

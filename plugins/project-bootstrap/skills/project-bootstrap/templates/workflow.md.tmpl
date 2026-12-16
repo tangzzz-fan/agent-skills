@@ -1,0 +1,93 @@
+# Workflow — 判级阶梯与目录分工
+
+本仓库用 **Matt Pocock 的规格驱动主流程**（动手之前）× **开发手记**（收工之后，**按需**）。两者串联，不替换。
+
+## 第 0 步：判级（必做，先判后动）
+
+判据：**「做错的代价 × 需要跨几个会话」**。一次判断同时决定 **走多少流程** 和 **写多深的手记**。
+
+| 级别 | 判据 | 步骤 | 手记 |
+|---|---|---|---|
+| **L0 微改** | 单文件、无行为变更 | 直接改 → commit | 无 |
+| **L1 单会话** | 一个垂直切片、一次会话装得下 | 口头对齐 → `/tdd` → `/code-review` | `BRIEF` |
+| **L2 多会话** | 跨会话，或涉及接口 / 数据模型 / 对外行为 | `/grill-with-docs` → `/to-spec` → `/to-tickets` → `/implement` → `/code-review` | `FULL`（按 ticket 分节） |
+| **L3 方向不明** | 没有完整方案，需先探索 | `/wayfinder` → 降级走 L2 | `FULL` + 单独的「形成过程」篇 |
+
+常驻纪律：**一个 ticket = 一次会话装得下**（约 140K token 以内）。跨会话用 `/handoff` 或手记续接。
+
+## 技能在哪
+
+装在 **WorkBuddy 用户级 `$HOME/.workbuddy/skills/`**（Matt Pocock 全套技能 + ponytail 质量门禁，MIT）。技能全局一份，本仓不 vendored。会话里可直接按名字调用；不能用斜杠命令时，Read 该技能的 `SKILL.md` 并按其中指令执行。
+
+**全面应用，不是可选项。** 不知道走哪条时先问 `ask-matt`（它是路由，不做事）。ponytail 系列用于「最小改动 + 质量审查」与债务盘点，与 Matt Pocock 流程叠加，不互相替换。
+
+| 阶段 | 技能 |
+|---|---|
+| 路由 | `ask-matt` |
+| 配置（只跑一次） | `setup-matt-pocock-skills` |
+| 对齐 | `grill-with-docs` / `grill-me` / `grilling` |
+| 支路 | `prototype` + `handoff` |
+| 规格与切票 | `to-spec` / `to-tickets` |
+| 实现 | `implement` / `implement-spec` |
+| 构建纪律 | `tdd` |
+| 审查 | `code-review` |
+| 质量门禁 | `ponytail` / `ponytail-review` / `ponytail-audit` / `ponytail-debt` |
+| 交付 | `pr` |
+| 复盘 | `retro` |
+| 上手坡 | `triage` / `diagnosing-bugs` / `wayfinder` |
+| 保养 | `improve-codebase-architecture` / `codebase-design` |
+| 词汇层 | `domain-modeling` / `writing-for-agents` |
+| 独立 | `research` / `wizard` / `to-questionnaire` / `wait-what` / `teach` |
+
+上下文卫生：`grill-with-docs` → `to-spec` → `to-tickets` 三段必须在**同一个未压缩窗口**里跑完；每个 `implement` 再开新窗口，只带票面。
+
+## 技能触发（强制）
+
+跳过下面任何一条，等于本次交付不合规。
+
+| 触发条件 | 必须做的动作 | 禁止的做法 |
+|---|---|---|
+| 用户说「崩了 / 闪退 / 不对 / 为什么」 | `/diagnosing-bugs`：先拿证据定位本质 | 读完代码就猜原因、把现象当结论 |
+| 任何新行为或 bug 修复 | `/tdd`：先写会红的测试，再改实现 | 先修完再补测试 |
+| 跨会话、碰接口 / 数据模型 / 对外行为 | `/to-spec` → `/to-tickets`，一票一次会话 | 直接开写、口头散讲 |
+| 一个实施单元收工 | `/code-review`，结论直接进报告 | 只跑测试就算审查过 |
+| 改动是否最小 / 真实负载下是否成立 | `/ponytail` 或 `/ponytail-review` | 只凭观感判断改动质量 |
+| 方案有多个岔路 | `/grilling` 或 `/grill-with-docs` | 自己选一条当默认 |
+
+`tdd` 与 `code-review` 在 L0 以上**一律不可省**。
+
+## 测试纪律
+
+测试只证明**行为**，不证明实现。**写测试前先问：删掉它，会不会有人改错代码却没人发现？不会就别写。**
+
+- ❌ 不复制常量进断言；❌ 不测私有实现；❌ 不为每组输入起一条测试。
+- ✅ 一条测试 = 一条需求；✅ 测试写在所属行为旁边；✅ 一条覆盖多组输入（表驱动/循环）。
+
+## 目录分工（每个产物只落一个地方）
+
+```
+AGENTS.md              流程入口
+docs/agents/           流程配置（本目录 + 4 份配套）
+docs/devnotes/         开发手记（按需，替代 ADR）
+.scratch/<feature>/    在飞的 feature：spec.md + issues/NN-slug.md
+.workbuddy/memory/     日志 / 长期记忆 / 构建调试手册
+```
+
+## 三条硬约束
+
+1. **不写 ADR**，决策进 `docs/devnotes/`。
+2. **手记默认不自动写**，只在用户要求时产出。
+3. **判级要严**，对小改动跑全流程 = 仪式税。
+
+## 代码协作门禁 —— spec 定稿 ≠ 可以动代码
+
+动第一行代码前有四道闸，**每道都需用户明确指令，缺一道即越权**：
+
+| 闸 | 内容 | 通行条件 |
+|---|---|---|
+| ① 方案门 | 动哪些文件、依赖、结构选型 | 出方案 → 用户批准 |
+| ② 测试门 | 测什么、怎么复现、是否需真机 | 出测试计划 → 用户批准 |
+| ③ 实施门 | 只有用户说「开始开发」才动代码；一次一个已批准单元 | 明确指令 |
+| ④ 交付门 | 完成只报告、**不 commit**；push / 合并各自单独确认 | 明确指令 |
+
+纪律：「继续」= 继续当前已批准单元的下一步，不扩大范围；删代码 / 删测试 / 反转已拍板决策，单独列出、单独确认。**commit 与 push 都必须用户明确指令。**

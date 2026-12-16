@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""从整屏截图里按定位锚点颜色扣出替身/浮层窗口。
+
+用法：crop_mock.py <整屏.png> <输出.png> [外扩 pt，默认 {{CROP_MARGIN}}]
+
+定位锚点 = 目标窗口那圈标志色（默认 {{BORDER_RGB}}，容差 {{BORDER_TOL}}）。
+若背景与窗口内卡片撞色，就只用这条边定位。
+"""
+import sys
+
+from PIL import Image
+
+BORDER = {{BORDER_RGB}}
+TOLERANCE = {{BORDER_TOL}}
+PHONE_SCALE = {{PHONE_SCALE}}
+
+
+def is_border(pixel):
+    return all(abs(pixel[i] - BORDER[i]) <= TOLERANCE for i in range(3))
+
+
+def border_box(image):
+    width, height = image.size
+    pixels = image.load()
+    xs, ys = [], []
+    for y in range(0, height, 2):
+        for x in range(0, width, 2):
+            if is_border(pixels[x, y]):
+                xs.append(x)
+                ys.append(y)
+    if not xs:
+        return None
+    return min(xs), min(ys), max(xs) + 1, max(ys) + 1
+
+
+def main():
+    if len(sys.argv) < 3:
+        print(__doc__)
+        return 1
+    source, target = sys.argv[1], sys.argv[2]
+    margin = float(sys.argv[3]) if len(sys.argv) > 3 else {{CROP_MARGIN}}
+    image = Image.open(source).convert("RGB")
+    box = border_box(image)
+    if box is None:
+        print("找不到锚点色边框（窗口是否未显示或被遮挡？）")
+        return 2
+    pad = int(round(margin * PHONE_SCALE))
+    left = max(0, box[0] - pad)
+    top = max(0, box[1] - pad)
+    right = min(image.size[0], box[2] + pad)
+    bottom = min(image.size[1], box[3] + pad)
+    cropped = image.crop((left, top, right, bottom))
+    cropped.save(target)
+    print(f"整屏={image.size[0]}x{image.size[1]} 锚点框={box[2]-box[0]}x{box[3]-box[1]}px "
+          f"裁切={cropped.size[0]}x{cropped.size[1]}px -> {target}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

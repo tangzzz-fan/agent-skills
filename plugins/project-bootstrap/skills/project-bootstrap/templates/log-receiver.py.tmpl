@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""接收 App 端日志上行（走 Wi-Fi，不依赖 devicectl 文件隧道）。
+
+启动即打印本机 LAN IP 与现成启动参数；curl http://127.0.0.1:<port>/health 自检。
+每批落盘到 <out>/<session>.log，打印 [HH:MM:SS] <session> #<seq> +N行。
+"""
+import argparse
+import datetime
+import http.server
+import pathlib
+import re
+import socket
+import sys
+
+SAFE = re.compile(r"[^A-Za-z0-9._-]")
+
+
+def lan_address() -> str:
+    probe = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        probe.connect(("8.8.8.8", 80))
+        return probe.getsockname()[0]
+    except OSError:
+        return "127.0.0.1"
+    finally:
+        probe.close()
+
+
+class Receiver(http.server.BaseHTTPRequestHandler):
+
+    output = pathlib.Path("/tmp/{{PROJECT_SLUG}}-logs")
+    protocol_version = "HTTP/1.1"
+
+    def do_GET(self):
+        if self.path.rstrip("/") in ("/health", ""):
+            payload = b"ok\n"
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain; charset=utf-8")
+            self.send_header("Content-Length", str(len(payload)))
+            self.end_headers()
+            self.wfile.write(payload)
+            return
+        self.send_error(404)
+
+    def do_POST(self):
+        if self.path.rstrip("/").split("/")[-1] != "{{LOG_PATH}}":
+            self.send_error(404)
+            return
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            self.send_error(400)
+            return
+        body = self.rfile.read(length).decode("utf-8", "replace")
+        session = SAFE.sub("_", self.headers.get("{{SESSION_HEADER}}") or "unknown") or "unknown"
+        sequence = self.headers.get("{{SEQ_HEADER}}") or "-"
+        target = self.output / f"{session}.log"
+        with target.open("a", encoding="utf-8") as handle:
+            handle.write(body if body.endswith("\n") else body + "\n")
+        self.send_response(204)
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+        stamp = datetime.datetime.now().strftime("%H:%M:%S")
+        print(f"[{stamp}] {session} #{sequence} +{body.count(chr(10))}行 → {target}", flush=True)
+
+    def log_message(self, *args):
+        pass
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="接收 App 端日志上行")
+    parser.add_argument("--port", type=int, default={{LOG_PORT}})
+    parser.add_argument("--bind", default="0.0.0.0")
+    parser.add_argument("--out", default="/tmp/{{PROJECT_SLUG}}-logs")
+    options = parser.parse_args()
+    Receiver.output = pathlib.Path(options.out).expanduser()
+    Receiver.output.mkdir(parents=True, exist_ok=True)
+    server = http.server.ThreadingHTTPServer((options.bind, options.port), Receiver)
+    server.daemon_threads = True
+    host = lan_address()
+    print(f"监听 {options.bind}:{options.port}  写入 {Receiver.output}", flush=True)
+    print(f"启动参数: {LOG_FLAG_PLACEHOLDER} http://{host}:{options.port}", flush=True)
+    print("等待上行，Ctrl-C 结束", flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("", flush=True)
+    finally:
+        server.server_close()
+    return 0
+
+
+LOG_FLAG_PLACEHOLDER = "{{LOG_FLAG}}"
+
+
+if __name__ == "__main__":
+    sys.exit(main())

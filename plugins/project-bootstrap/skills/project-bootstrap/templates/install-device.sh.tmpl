@@ -1,0 +1,80 @@
+#!/bin/bash
+#
+# 真机安装唯一入口：只允许装到指定验收设备。
+#
+# 约束：真机验收只用一台，其它设备一律不装。UDID 写死在下面，不接受环境变量覆盖；
+# 换机必须改这一行并进仓。启动一律带日志上行参数（若 App 支持）。
+#
+# 用法：
+#   Scripts/install-device.sh                        # 构建 + 安装 + 启动
+#   Scripts/install-device.sh --no-build             # 复用已有产物
+#   Scripts/install-device.sh -- <启动参数>           # 追加启动参数（日志参数已在最前）
+#   DEVICE_LOG=/tmp/x.log Scripts/install-device.sh  # 构建日志路径
+#
+# 前提：Mac 侧先起 log-receiver（python3 Scripts/log-receiver.py），它会打印
+# 现成的 -logUpload http://<LAN-IP>:<PORT> 参数。
+#
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+UDID="{{DEVICE_UDID}}"
+DEVICE_NAME="{{DEVICE_NAME}}"
+BUNDLE_ID="{{BUNDLE_ID}}"
+PROJECT="{{PROJECT_NAME}}"
+SCHEME="{{SCHEME}}"
+LOG="${DEVICE_LOG:-/tmp/{{PROJECT_SLUG}}_device_build.log}"
+LOG_PORT="{{LOG_PORT}}"
+LOG_FLAG="{{LOG_FLAG}}"
+
+mac_lan_ip() {
+  local ip
+  ip=$(ipconfig getifaddr en0 2>/dev/null || ipconfig getifaddr en1 2>/dev/null || true)
+  printf '%s' "${ip:-127.0.0.1}"
+}
+
+BUILD=1
+LAUNCH_ARGS=()
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --no-build) BUILD=0; shift ;;
+    --) shift; LAUNCH_ARGS=("$@"); break ;;
+    *) echo "未知参数：$1"; exit 2 ;;
+  esac
+done
+
+if ! xcrun devicectl list devices 2>/dev/null | grep "$UDID" | grep -Eq "connected|available"; then
+  echo "目标设备未连接：${UDID}（${DEVICE_NAME}）"
+  echo "当前可见设备："
+  xcrun devicectl list devices 2>/dev/null | sed -n '3,20p'
+  exit 3
+fi
+
+if [ "$BUILD" = "1" ]; then
+  echo "构建 → $LOG"
+  if ! xcodebuild build -project "$PROJECT.xcodeproj" -scheme "$SCHEME" \
+      -destination "id=$UDID" \
+      -derivedDataPath ./build \
+      -clonedSourcePackagesDirPath ./build/SourcePackages \
+      -allowProvisioningUpdates CODE_SIGNING_ALLOWED=YES > "$LOG" 2>&1; then
+    echo "构建失败，错误行："
+    grep -E "error:" "$LOG" | head -10
+    exit 4
+  fi
+  grep -q "BUILD SUCCEEDED" "$LOG" || { echo "构建未成功（见 $LOG）"; exit 4; }
+fi
+
+APP="build/Build/Products/Debug-iphoneos/$PROJECT.app"
+if [ ! -d "$APP" ]; then
+  echo "产物缺失：$APP"
+  exit 5
+fi
+
+echo "安装 → $UDID"
+xcrun devicectl device install app --device "$UDID" "$APP" > /dev/null
+
+ENDPOINT="http://$(mac_lan_ip):${LOG_PORT}"
+echo "启动 $BUNDLE_ID（日志上行 → $ENDPOINT）"
+FINAL_ARGS=("$LOG_FLAG" "$ENDPOINT" "${LAUNCH_ARGS[@]}")
+xcrun devicectl device process launch --device "$UDID" --terminate-existing "$BUNDLE_ID" -- "${FINAL_ARGS[@]}"

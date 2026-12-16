@@ -1,0 +1,16 @@
+{
+  "name": "project-bootstrap",
+  "version": "1.0.0",
+  "description": "Bootstrap any repository with a versioned, reusable engineering config: AGENTS.md + docs/agents workflow suite, local issue tracker, test/device scripts, build-debug playbook, and .gitignore rules. Prompt-driven, idempotent, and stack-aware.",
+  "license": "MIT",
+  "keywords": [
+    "project-bootstrap",
+    "agents-md",
+    "engineering-config",
+    "scaffolding",
+    "matt-pocock",
+    "ponytail",
+    "tdd",
+    "idempotent"
+  ]
+}

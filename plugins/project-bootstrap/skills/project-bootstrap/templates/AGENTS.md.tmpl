@@ -1,0 +1,62 @@
+# AGENTS.md — {{PROJECT_NAME}}
+
+## Agent skills
+
+**本仓全面应用 Matt Pocock 的 skills（装在 `$HOME/.workbuddy/skills/`，MIT）与 ponytail 质量门禁。不是「可以参考」，是「必须走」。** 不确定该走哪条流程时，先调 `ask-matt`（路由入口），别自己挑；涉及改动质量 / 是否有捷径 / 真实负载下是否成立时用 `ponytail` 系列。
+
+### Issue tracker
+
+{{ISSUE_TRACKER_LINE}} 见 `docs/agents/issue-tracker.md`。
+
+### Triage labels
+
+沿用上游五个规范角色，标签字符串与角色同名（`needs-triage` / `needs-info` / `ready-for-agent` / `ready-for-human` / `wontfix`）。见 `docs/agents/triage-labels.md`。
+
+### Domain docs
+
+single-context：决策记录进 `docs/devnotes/`（按需写），**不写 ADR**；构建 / 测试 / 真机陷阱在 `.workbuddy/memory/BUILD-DEVICE.md`（若适用）。见 `docs/agents/domain.md`。
+
+### Workflow（强制，不是建议）
+
+**先判级（L0–L3），再按级跑 skill。** 判级决定跑哪几个，见 `docs/agents/workflow.md`。
+
+主流程（idea → ship）：
+
+```
+grill-with-docs → [prototype / handoff 支路] → to-spec → to-tickets
+                → implement（一票一窗口）或 implement-spec（整 spec 并行）
+                → tdd（每个红-绿切片）+ code-review（收工前） → pr → retro
+```
+
+上手坡与保养：
+
+| 情形 | 必须调用 |
+|---|---|
+| 用户报告「崩了 / 不对 / 为什么」 | `diagnosing-bugs`（先建紧反馈环，未定位本质不改代码） |
+| 外部 bug / 需求堆着没人管 | `triage`（只处理非自己创建的） |
+| 方向不明、雾很大 | `wayfinder`（出决策，不出交付），清雾后回 `to-spec` |
+| 改动是否最小 / 有无捷径 / 真实负载下是否成立 | `ponytail` / `ponytail-review`；全仓体检 `ponytail-audit`；债务盘点 `ponytail-debt` |
+| 有闲时保养代码库 | `improve-codebase-architecture` → 选一个进 `grill-with-docs` |
+| 词不达意 / 术语打架 | `domain-modeling`；模块形状问题 `codebase-design` |
+| 要给别的 agent 写文档 | `writing-for-agents` |
+| 只有人能做的步骤 | `wizard`；读一手资料 `research` |
+
+强制触发表（跳过任何一条 = 本次交付不合规）：
+
+| 触发条件 | 必须调用 |
+|---|---|
+| 跨会话、涉及接口 / 数据模型 / 对外行为 | `to-spec` → `to-tickets` → `implement` |
+| 任何新行为、任何 bug 修复 | `tdd`（先红后绿） |
+| 用户报告「崩了 / 不对 / 为什么」 | `diagnosing-bugs`（先定位本质，未定位不改代码） |
+| 每个实施单元收工前 | `code-review` |
+| 方向不明、方案有多个岔路 | `grilling` / `grill-with-docs` 或 `wayfinder` |
+
+判级要严：L0/L1 不跑 `to-spec`/`to-tickets`（仪式税），但 `tdd` 与 `code-review` 不可省。
+
+阶段边界（每个 phase 交界处五选一）：**继续 / `clear` / `handoff` / 子代理 / `compact`**。默认选项是 `compact`，不是第一反应。
+
+### Conventions
+
+**代码默认不提交 / 不允许写注释（用户明确要求除外）/ 测试只证明行为 / 技术栈约定见 `docs/agents/conventions.md`。**
+
+{{STACK_CONVENTIONS_LINE}}

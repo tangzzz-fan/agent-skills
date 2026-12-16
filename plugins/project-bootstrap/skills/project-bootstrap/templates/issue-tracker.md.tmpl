@@ -1,0 +1,48 @@
+# Issue tracker: Local Markdown
+
+Issues 与 feature 级 spec 以 markdown 文件形式存在仓库内的 `.scratch/`。
+
+## Conventions
+
+- One feature per directory: `.scratch/<feature-slug>/`
+- The spec is `.scratch/<feature-slug>/spec.md`（**单票 feature 可省** —— 内容由那张票承载，并指向既有 `docs/` 资料）
+- Implementation issues are one file per ticket at `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01`, **never a single combined tickets file**
+- Triage state is recorded as a `Status:` line near the top of each issue file（字符串见 `triage-labels.md`）
+- Comments and conversation history append to the bottom of the file under a `## Comments` heading
+- 阻塞边写 `**Blocked by:**` 一行。票是 **tracer-bullet 垂直切片**，票里**不写文件路径与代码片段**（会迅速过期）；要追溯就链到 `docs/` 章节
+
+## 与长期文档的关系
+
+| 位置 | 是什么 | 生命周期 |
+|---|---|---|
+| `.scratch/<feature>/spec.md` | **在飞**的 feature 规格 + tickets | feature 落地后归档 / 删除 |
+| `docs/*.md` / `docs/devnotes/` | **已定案**的长文与决策记录 | 长期维护，不随单个 feature 删除 |
+
+规则：新 feature 的调研与切票落 `.scratch/`；只有结论要**长期约束后续所有工作**时，才归并成 `docs/` 长期文档。既有文档被推翻的结论**不删原文**，篇内 `## 修订记录` 追加。
+
+## 跨 feature 的阻塞引用
+
+票号 `NN` 只在 feature 内唯一。引用别的 feature 的票写 **`<feature-slug>/NN`**：
+
+```markdown
+**Blocked by:** perf-attribution/02（真机量四段占比）
+```
+
+一张票「解阻」的条件：它列出的每张票都已是 `Status: resolved`。
+
+## When a skill says "publish to the issue tracker"
+
+在该 feature 目录下新建文件（目录不存在就建）。**一票一文件**，按依赖顺序编号（阻塞者在前）。
+
+## Wayfinding operations
+
+Used by `/wayfinder`。**Map** = `.scratch/<effort>/map.md`；**Child ticket** = `.scratch/<effort>/issues/NN-<slug>.md`（`Type:` + `Status:` 行）。`Blocked by:` 行列出依赖；全部 `resolved` 才解阻。Frontier = 扫 open + unblocked + unclaimed，按号取第一个。Claim 先置 `Status: claimed` 再动工；Resolve 在 `## Answer` 下追加答案并回写 map。
+
+## 仓库入库规则
+
+`.scratch/` 是本地草稿区，两种命运分开：
+
+| 内容 | 例子 | 进仓？ |
+|---|---|---|
+| **票面 / 规格 / 索引** | `issues/NN-*.md`、`spec.md`、`map.md`、`README.md` | **进仓**（「为什么这样改」的唯一记录） |
+| **产物** | 截图 PNG、derivedData、日志 | **不进仓**（`.gitignore` 已默认忽略、只放行 md 与工具脚本） |
